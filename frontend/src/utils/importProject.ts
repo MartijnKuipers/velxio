@@ -20,6 +20,7 @@
  */
 
 import type { Wire } from '../types/wire';
+import type { BoardKind } from '../types/board';
 import { importVlxFile, VlxParseError } from './vlxFile';
 import { importFromWokwiZip, type VelxioComponent } from './wokwiZip';
 
@@ -32,7 +33,7 @@ export type ProjectImportResult =
   | { kind: 'vlx' }
   | {
       kind: 'zip';
-      boardType: 'arduino-uno' | 'arduino-nano' | 'arduino-mega' | 'raspberry-pi-pico';
+      boardType: BoardKind;
       boardPosition: { x: number; y: number };
       components: VelxioComponent[];
       wires: Wire[];

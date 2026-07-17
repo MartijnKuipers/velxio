@@ -1227,7 +1227,13 @@ export const EditorToolbar = ({
         files.find((f) => f.name.endsWith('.ino'))?.name.replace('.ino', '') || 'velxio-project';
       await exportToWokwiZip(files, components, wires, legacyBoardType, projectName, boardPosition);
     } catch (err) {
-      setMessage({ type: 'error', text: 'Export failed.' });
+      // exportToWokwiZip() no longer throws for unsupported boards (every
+      // board now exports, either as a real Wokwi part or a synthesized
+      // `velxio-<boardType>` one for round-tripping through Velxio only —
+      // see wokwiZip.ts). Surface whatever message an unexpected failure
+      // (e.g. a JSZip error) does throw instead of a bare "Export failed."
+      const text = err instanceof Error && err.message ? err.message : 'Export failed.';
+      setMessage({ type: 'error', text });
     }
   };
 
